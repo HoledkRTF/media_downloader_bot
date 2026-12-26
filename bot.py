@@ -1494,10 +1494,15 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                             [InlineKeyboardButton("⬇️ Download CBZ", callback_data=f"nh_dl_{code}")]
                         ])
                         
-                        with open(cover_path, 'rb') as f:
-                            await update.message.reply_photo(photo=f, caption=caption, parse_mode='HTML', reply_markup=keyboard)
-                            
-                        os.remove(cover_path)
+                        try:
+                            with open(cover_path, 'rb') as f:
+                                await update.message.reply_photo(photo=f, caption=caption, parse_mode='HTML', reply_markup=keyboard)
+                        finally:
+                            if os.path.exists(cover_path):
+                                try:
+                                    os.remove(cover_path)
+                                except Exception:
+                                    pass
                         await reply_msg.delete()
                         return
             
@@ -3204,15 +3209,16 @@ async def main():
         await site.start()
         logger.info(f"Webhook server started on port {port}. Health check on /")
 
-        # Set Telegram Webhook to point to Render with flood-control retry
+        # Set Telegram Webhook (defaults to the Oracle wake proxy so Render restarts don't bypass it)
+        webhook_url = os.getenv("TELEGRAM_WEBHOOK_URL", "https://130-210-37-174.sslip.io/webhook")
         for attempt in range(5):
             try:
                 await application.bot.set_webhook(
-                    url=f"{RENDER_URL}/webhook",
+                    url=webhook_url,
                     allowed_updates=["message", "callback_query", "message_reaction"],
                     secret_token=WEBHOOK_SECRET
                 )
-                logger.info(f"Telegram webhook set successfully to {RENDER_URL}/webhook")
+                logger.info(f"Telegram webhook set successfully to {webhook_url}")
                 break
             except RetryAfter as ra:
                 logger.warning(f"Webhook flood control exceeded. Retrying after {ra.retry_after}s...")

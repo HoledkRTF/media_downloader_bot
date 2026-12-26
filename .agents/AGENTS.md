@@ -8,3 +8,11 @@
 - **Citadel-Shield** (v2.14.0): Fixed multi-image Twitter album NameError crash (line 1255), resolved animation disk leak by mutating `files` in place in `send_album`, implemented `reply_animation` in `batch_downloader.py` proxy, reinforced webhook ingress with `X-Telegram-Bot-Api-Secret-Token` validation, dedicated bounded thread executor for heavy scrapers, offloaded blocking Gofile, ffprobe, and zip tasks to `asyncio.to_thread`, and protected user bookmarks from transient database read failures.
 - **Aegis-Lock** (v2.13.0): Enforced concurrent in-flight download deduplication per user/URL, shielded external network calls (Reddit fallback, TikTok CDN, Gofile servers/uploads, Telegram profile photo API) with explicit timeouts, added MongoDB compound indexes (`(user_id, norm_key)`, `timestamp`, retry queue `user_id`), and applied selective query projections to download history lookups.
 - **Vivid-Flow** (v2.12.0): UI/UX overhaul. Real-time Telegram chat action indicators (uploading video/photo/document), dynamic status message transitions with live multi-link batch counters, rich captions with platform/subreddit/handle badges and file sizes, and one-tap ❤️ Vault inline button on delivered media.
+
+## Oracle Cloud VM
+- **Host / IP**: `130.210.37.174`
+- **Username**: `ubuntu`
+- **SSH Key**: `C:\Users\clint\Downloads\ssh-key-2026-11-08.key`
+- **Region**: `ap-mumbai-1` (Mumbai)
+- **Connect**: `ssh -i "C:\Users\clint\Downloads\ssh-key-2026-11-08.key" ubuntu@130.210.37.174`
+- **Wake Proxy**: `~/oracle_wake_proxy.py` (listening on `:8080`, logs at `~/wake_proxy.log`)
